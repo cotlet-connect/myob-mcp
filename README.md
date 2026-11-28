@@ -119,6 +119,180 @@ python3 myob_agent.py tools     # list Cotlet.dev tools
 python3 myob_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in MYOB
+
+These are real jobs MYOB users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in MYOB account.
+
+### Bank feeds and reconciliation
+
+#### Can ChatGPT or Claude code my MYOB bank feed transactions and reconcile them, or can it only read the data?
+
+Yes. MYOB's own connector for Claude is read only. With Cotlet, your agent works in your signed-in MYOB Banking page: it codes bank transactions, matches them to invoices and bills and lists the ones that match nothing. Nothing is saved until you say yes.
+
+Ask your agent: "Check this month's MYOB bank transactions, match them to open invoices and bills, suggest an account for the rest and list anything that matches nothing."
+
+As an API endpoint: Yes. Save the unmatched-lines check as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier to get the list by email.
+
+#### How do I stop MYOB bank feeds creating duplicate transactions and fix the doubles already there?
+
+Partly. Doubles often start at the bank connection, which Cotlet cannot fix. With Cotlet, your agent scans Banking for transactions with the same date and amount, shows each pair and removes the extra one. Nothing is deleted until you say yes.
+
+Ask your agent: "Scan MYOB bank transactions for the last 60 days, list pairs with the same date and amount and show me which one looks like the duplicate."
+
+#### Can MYOB alert me in Slack or email when a bank feed stops or an invoice goes overdue? Does it have webhooks?
+
+Partly. MYOB has no webhooks, so nothing pushes an alert when a feed stops or an invoice goes overdue. With Cotlet, your agent checks Banking and the overdue invoices on a schedule and tells you what it sees, ready to post to Slack or email.
+
+Ask your agent: "Check MYOB Banking for accounts with no new transactions in 3 days and list invoices overdue by more than 14 days, with customer and amount."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to post the result to Slack or email.
+
+#### How do I connect Stripe or PayPal to MYOB so payouts and processing fees reconcile on their own?
+
+Partly. MYOB reconciles online invoice payments in Banking with Match transaction. With Cotlet, your agent reads Stripe or PayPal payouts and fees, signed in in the same Cloud Browser, and matches them to the bank lines in MYOB. Nothing is recorded until you say yes.
+
+Ask your agent: "Read last week's Stripe payouts with their fees and match each payout to its bank line in MYOB. List the fees that still need an account."
+
+As an API endpoint: Yes. Save the payout read as an endpoint in Cotlet and call it weekly from n8n, Make or Zapier.
+
+#### Can AI turn a bank PDF or a messy CSV into a file that MYOB will accept?
+
+Partly. MYOB's Import statement takes QIF or OFX files, and users report that CSV files are refused. With Cotlet, your agent reads the PDF or CSV and writes a clean QIF file for you to import. Cotlet does not change anything in MYOB here.
+
+Ask your agent: "Read this bank statement PDF and turn every line into a QIF file with date, description and amount that I can import into MYOB."
+
+### Syncing MYOB with other tools
+
+#### How do I sync customers and deals between Pipedrive (or HubSpot) and MYOB without typing them twice?
+
+Yes. MYOB has no built-in CRM sync and no Zapier app. With Cotlet, your agent reads won deals and customers in Pipedrive or HubSpot and adds the missing ones in MYOB, both signed in in your Cloud Browser. Nothing is added until you say yes.
+
+Ask your agent: "List deals won this week in Pipedrive, check each customer exists in MYOB and add the missing ones with name, email and address."
+
+As an API endpoint: Yes. Save the won-deals read as an endpoint in Cotlet and call it daily from n8n or Make to add new customers to MYOB.
+
+#### How do I connect Shopify or WooCommerce to MYOB so every order becomes an invoice and stock updates?
+
+Partly. MYOB has no built-in shop sync, and its App Marketplace lists third-party apps for it. With Cotlet, your agent reads the day's orders in Shopify or WooCommerce and enters each as an invoice in MYOB. Stock counts are not synced. Nothing is entered until you say yes.
+
+Ask your agent: "Take yesterday's paid Shopify orders and enter each as a draft invoice in MYOB with the customer, items and GST. Show me the list first."
+
+As an API endpoint: Yes. Save the daily order read as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier.
+
+#### How do I get my MYOB data into Power BI or Google Sheets automatically every day?
+
+Yes. MYOB has no Zapier app, and MYOB's community says it knows of no plans for Power Automate. With Cotlet, your agent opens Reports in your signed-in MYOB, reads the numbers and writes them into a Google Sheet that Power BI can read. Nothing is added until you say yes.
+
+Ask your agent: "Read the aged receivables and the profit and loss for this month from MYOB Reports and add them as new rows in my Google Sheet."
+
+As an API endpoint: Yes. Save the report read as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to refresh the sheet.
+
+#### How do I send timesheets from my rostering app into MYOB payroll without re-keying hours?
+
+Partly. With Cotlet, your agent reads each person's hours in your rostering app and enters them as timesheets in MYOB Payroll. Pay runs, Single Touch Payroll and super stay in your own hands. Nothing is entered until you say yes.
+
+Ask your agent: "Read this fortnight's hours per employee from my rostering app and enter them as timesheets in MYOB Payroll. Stop before any pay run."
+
+As an API endpoint: Yes. Save the hours read as an endpoint in Cotlet that returns hours per employee as JSON, and call it each pay period from n8n or Make.
+
+#### How do I push invoices from my CRM or job software into MYOB Business automatically?
+
+Yes. MYOB has no webhooks and no Zapier app. With Cotlet, your agent reads completed jobs in your CRM or job software and enters the matching invoices in MYOB, both signed in in your Cloud Browser. Nothing is entered until you say yes.
+
+Ask your agent: "Take this week's completed jobs from my job software and create a draft invoice in MYOB for each, with customer, lines and due date."
+
+As an API endpoint: Yes. Save the completed-jobs step as an endpoint in Cotlet and call it every evening from n8n, Make or Zapier.
+
+### Invoices, bills and items
+
+#### Can AI chase my overdue MYOB invoices and send the reminders for me?
+
+Partly. MYOB's Smart Invoice Reminders (Sales settings, Reminders tab) send reminders on their own once switched on. With Cotlet, your agent lists overdue invoices oldest first, drafts a personal note for each and flags the ones to phone. Nothing is sent until you say yes.
+
+Ask your agent: "List my overdue MYOB invoices, oldest first, draft a short reminder for each customer and flag the ones over 60 days for a phone call."
+
+As an API endpoint: Yes. Save the overdue list as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier.
+
+#### How do I make MYOB email a recurring invoice to the customer automatically every month?
+
+Partly. MYOB creates recurring invoices from Recurring transactions, and community users ask how to have them emailed on their own. With Cotlet, your agent finds each month's new recurring invoices and sends them to the customers. Nothing is sent until you say yes.
+
+Ask your agent: "Find this month's recurring invoices in MYOB that have not been emailed and send each one to its customer. Show me the list first."
+
+As an API endpoint: Yes. Save the unsent-invoice list as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier.
+
+#### How do I bulk import 30-40 invoices a week from Excel into MYOB without retyping each one?
+
+Yes. MYOB's Import/Export Assistant imports sales from a file, but community threads show the field mapping trips people up. With Cotlet, your agent reads your Excel rows and enters each invoice in MYOB. You see the first ones before the rest. Nothing is saved until you say yes.
+
+Ask your agent: "Read the invoices in this Excel file and enter each one in MYOB with customer, date, items and GST. Show me the first five before you continue."
+
+As an API endpoint: Yes. Save the entry step as an endpoint in Cotlet and call it from n8n, Make or a script when a new file arrives.
+
+#### Can AI read supplier invoices and receipts and create the bills in MYOB for me?
+
+Yes. MYOB's Purchases uploads take supplier documents. With Cotlet, your agent reads supplier invoices and receipts and creates each bill as a draft with the supplier and due date. Paying the bills stays with you. Nothing is saved until you say yes.
+
+Ask your agent: "Read the supplier invoices in this folder and enter each as a draft bill in MYOB with supplier, amount, GST and due date. Show me before you save."
+
+As an API endpoint: Yes. Save the bill entry as an endpoint in Cotlet and call it from n8n, Make or Zapier when a supplier invoice arrives by email.
+
+#### How do I import inventory items with price levels A to F into MYOB in bulk?
+
+Yes. With Cotlet, your agent reads your item list and creates each inventory item in MYOB with its description and the selling prices for price levels A to F. You see the first items before the rest. Nothing is created until you say yes.
+
+Ask your agent: "Read this item list and create each inventory item in MYOB with code, name and prices for levels A to F. Show me the first five first."
+
+### BAS, GST and payroll
+
+#### Can AI prepare my BAS from MYOB and lodge it with the ATO, or do I still have to lodge it myself?
+
+Partly. MYOB's AI BAS (beta) prepares figures during the quarter. With Cotlet, your agent reads the GST return in your signed-in MYOB Reports, lists transactions with odd GST codes and sums the figures for you. You lodge the BAS yourself.
+
+Ask your agent: "Read the GST return for this quarter in MYOB, list transactions with unusual GST codes and give me the BAS figures with the sources."
+
+As an API endpoint: Yes. Save the GST read as an endpoint in Cotlet and call it at the end of each month from n8n, Make or a script.
+
+#### How do I make Payday Super payments from MYOB faster than the 7 to 10 days I am seeing?
+
+Not on its own. The 7 to 10 working days users report come from MYOB's Payday Super processing, which Cotlet cannot speed up. With Cotlet, your agent reads your Pay Super page and lists each payment with its dates, so you can start earlier.
+
+Ask your agent: "Read the Pay Super page in MYOB and list each super payment with its pay date, status and expected arrival date."
+
+### Exports and leaving MYOB
+
+#### How do I export all invoices with their line items from MYOB to Excel or CSV?
+
+Yes. With Cotlet, your agent opens your signed-in MYOB, reads each invoice with its line items and gives you one Excel or CSV file, one row per line, so you do not export invoices one at a time.
+
+Ask your agent: "Read every MYOB invoice from this financial year and give me one CSV with invoice number, date, customer, item, quantity, price and GST per line."
+
+As an API endpoint: Yes. Save the export as an endpoint in Cotlet and call it monthly from n8n, Make or a script to get a fresh file.
+
+#### Why does my MYOB report not export to Excel any more, and how do I fix it?
+
+Yes. In AccountRight, MYOB's Excel export needs desktop Excel 2010 or newer, and users report it failing. With Cotlet, your agent reads the report in your signed-in MYOB and gives you the rows as a file without that export.
+
+Ask your agent: "Open the profit and loss report for last quarter in MYOB, read every row and give me the figures as a CSV file."
+
+As an API endpoint: Yes. Save the report read as an endpoint in Cotlet and call it from n8n, Make or a script whenever you need the file.
+
+#### How do I get all my data out of MYOB before I cancel and move to Xero?
+
+Yes. MYOB's help says to back up your company file before closing. With Cotlet, your agent goes page by page through your signed-in MYOB and saves customers, suppliers, invoices, bills and reports as files you keep. Cancelling stays with you.
+
+Ask your agent: "Save every MYOB customer, supplier, invoice and bill as separate CSV files, plus the profit and loss and balance sheet for the last three years."
+
+### Questions about your numbers
+
+#### Can Claude look at the individual transactions behind an account in MYOB, not just the account totals?
+
+Yes. MYOB's own connector for Claude is read only, and a beta user reports it shows account-level information. With Cotlet, your agent opens the account in your signed-in MYOB and reads the individual transactions behind the total.
+
+Ask your agent: "Open the Travel expenses account in MYOB, list every transaction this year with date, supplier and amount, and point out any that look unusual."
+
+As an API endpoint: Yes. Save the transaction read as an endpoint in Cotlet that takes an account name, and call it from n8n, Make or a script.
+
 ## Questions from MYOB users
 **Does MYOB have an official connector for Claude or ChatGPT?**
 
