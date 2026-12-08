@@ -135,7 +135,7 @@ As an API endpoint: Yes. Save the unmatched-lines check as an endpoint in Cotlet
 
 #### How do I stop MYOB bank feeds creating duplicate transactions and fix the doubles already there?
 
-Partly. Doubles often start at the bank connection, which Cotlet cannot fix. With Cotlet, your agent scans Banking for transactions with the same date and amount, shows each pair and removes the extra one. Nothing is deleted until you say yes.
+Partly. Doubles often start at the bank connection, which Cotlet cannot fix, so new ones can still appear. With Cotlet, your agent scans Banking for transactions with the same date and amount, shows each pair and removes the extra one. Nothing is deleted until you say yes.
 
 Ask your agent: "Scan MYOB bank transactions for the last 60 days, list pairs with the same date and amount and show me which one looks like the duplicate."
 
@@ -149,7 +149,7 @@ As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it eve
 
 #### How do I connect Stripe or PayPal to MYOB so payouts and processing fees reconcile on their own?
 
-Partly. MYOB reconciles online invoice payments in Banking with Match transaction. With Cotlet, your agent reads Stripe or PayPal payouts and fees, signed in in the same Cloud Browser, and matches them to the bank lines in MYOB. Nothing is recorded until you say yes.
+Yes. MYOB reconciles online invoice payments in Banking with Match transaction. With Cotlet, an automation reads your Stripe or PayPal payouts and fees every day in the cloud, from the same Cloud Browser, and matches them to the bank lines in MYOB. Nothing is recorded until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Read last week's Stripe payouts with their fees and match each payout to its bank line in MYOB. List the fees that still need an account."
 
@@ -173,7 +173,7 @@ As an API endpoint: Yes. Save the won-deals read as an endpoint in Cotlet and ca
 
 #### How do I connect Shopify or WooCommerce to MYOB so every order becomes an invoice and stock updates?
 
-Partly. MYOB has no built-in shop sync, and its App Marketplace lists third-party apps for it. With Cotlet, your agent reads the day's orders in Shopify or WooCommerce and enters each as an invoice in MYOB. Stock counts are not synced. Nothing is entered until you say yes.
+Yes. MYOB has no built-in shop sync. With Cotlet, an automation reads new orders in Shopify or WooCommerce every hour in the cloud and enters each as an invoice in MYOB with your item codes, so stock follows your MYOB item settings. Nothing is entered until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Take yesterday's paid Shopify orders and enter each as a draft invoice in MYOB with the customer, items and GST. Show me the list first."
 
@@ -189,7 +189,7 @@ As an API endpoint: Yes. Save the report read as an endpoint in Cotlet and call 
 
 #### How do I send timesheets from my rostering app into MYOB payroll without re-keying hours?
 
-Partly. With Cotlet, your agent reads each person's hours in your rostering app and enters them as timesheets in MYOB Payroll. Pay runs, Single Touch Payroll and super stay in your own hands. Nothing is entered until you say yes.
+Yes. With Cotlet, an automation reads each person's hours in your rostering app every week in the cloud and enters them as timesheets in MYOB Payroll. Pay runs, Single Touch Payroll and super stay your own steps. Nothing is entered until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Read this fortnight's hours per employee from my rostering app and enter them as timesheets in MYOB Payroll. Stop before any pay run."
 
@@ -207,7 +207,7 @@ As an API endpoint: Yes. Save the completed-jobs step as an endpoint in Cotlet a
 
 #### Can AI chase my overdue MYOB invoices and send the reminders for me?
 
-Partly. MYOB's Smart Invoice Reminders (Sales settings, Reminders tab) send reminders on their own once switched on. With Cotlet, your agent lists overdue invoices oldest first, drafts a personal note for each and flags the ones to phone. Nothing is sent until you say yes.
+Yes. MYOB's Smart Invoice Reminders (Sales settings, Reminders tab) send reminders once switched on. With Cotlet, an automation checks overdue invoices every day, oldest first, and emails a personal note to each customer. Calls stay with you. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List my overdue MYOB invoices, oldest first, draft a short reminder for each customer and flag the ones over 60 days for a phone call."
 
@@ -215,7 +215,7 @@ As an API endpoint: Yes. Save the overdue list as an endpoint in Cotlet and call
 
 #### How do I make MYOB email a recurring invoice to the customer automatically every month?
 
-Partly. MYOB creates recurring invoices from Recurring transactions, and community users ask how to have them emailed on their own. With Cotlet, your agent finds each month's new recurring invoices and sends them to the customers. Nothing is sent until you say yes.
+Yes. MYOB creates recurring invoices from Recurring transactions, and community users ask how to have them emailed on their own. With Cotlet, an automation finds each month's new recurring invoices in the cloud and emails them to the customers. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Find this month's recurring invoices in MYOB that have not been emailed and send each one to its customer. Show me the list first."
 
